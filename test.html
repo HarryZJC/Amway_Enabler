@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>API测试</title></head>
+<body>
+<h1>点击按钮测试API</h1>
+<button onclick="testAPI()">测试生成</button>
+<div id="result"></div>
+<script>
+async function testAPI() {
+    document.getElementById('result').innerHTML = '测试中...';
+    try {
+        const resp = await fetch('http://localhost:5000/api/generate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                requirements: {scene: '内容种草', outputFormat: '短文案'},
+                atoms: [{type: 'text', content: '测试'}]
+            })
+        });
+        const data = await resp.json();
+        document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+    } catch(e) {
+        document.getElementById('result').innerHTML = '错误: ' + e.message;
+    }
+}
+</script>
+</body>
+</html>
